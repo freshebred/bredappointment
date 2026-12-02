@@ -25,6 +25,11 @@ server {
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection $bredappointment_connection;
 
+    location = /google672a2c457464f103.html {
+        default_type text/plain;
+        return 200 "google-site-verification: google672a2c457464f103.html";
+    }
+
     location = /auth/bredkey {
         limit_req zone=bredappointment_login burst=10 nodelay;
         proxy_pass http://127.0.0.1:48670;
