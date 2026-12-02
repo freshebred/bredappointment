@@ -3,7 +3,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Brand do
   use Phoenix.Component
 
   @doc """
-  Renders the Tymeslot logo.
+  Renders the bredAppointment logo.
 
   ## Attributes
     * `mode` - Either :full (logo + text) or :icon (logo only). Defaults to :full.
@@ -20,18 +20,18 @@ defmodule TymeslotWeb.Components.CoreComponents.Brand do
     <div class={["flex items-center", @class]}>
       <%= if @mode == :full do %>
         <img
-          src="/images/brand/logo-with-text.svg"
+          src="/images/brand/logo-with-text.png"
           alt="bredAppointment"
-          width="620"
-          height="200"
-          class={[@img_class, "w-auto"]}
+          width="3600"
+          height="1125"
+          class={[@img_class, "w-auto rounded-token-lg bg-tymeslot-900"]}
         />
       <% else %>
         <img
-          src="/images/brand/logo.svg"
+          src="/images/brand/icon.png"
           alt="bredAppointment"
-          width="200"
-          height="200"
+          width="3000"
+          height="3000"
           class={[@img_class, "w-auto"]}
         />
       <% end %>

@@ -181,11 +181,8 @@ defmodule Tymeslot.Emails.Shared.Styles.CSS do
     """
   end
 
-  # A custom logo may carry dark lettering on a transparent PNG, which
-  # vanishes on the dark canvas. Only then does it sit on a light rounded
-  # plate (the light surface token). The stock logo is teal and reads on
-  # either canvas, so it gets no plate. The plate lives in this media query
-  # alone: clients that ignore it keep the light canvas and need none.
+  # A custom logo may carry dark lettering on a transparent PNG. Give it
+  # a light surface when the email canvas switches to dark mode.
   defp dark_logo_plate_rule do
     if Branding.custom_logo_path() do
       """
@@ -205,8 +202,23 @@ defmodule Tymeslot.Emails.Shared.Styles.CSS do
   # BASE RULES — typography, wordmark, stage band, cards, badges
   # ============================================================================
 
+  defp stock_logo_plate_rule do
+    if Branding.custom_logo_path() do
+      ""
+    else
+      """
+      .#{@logo_plate_class} img {
+        background-color: #{Branding.stock_family().deep};
+        border-radius: 8px;
+      }
+      """
+    end
+  end
+
   defp base_rules do
     """
+    #{stock_logo_plate_rule()}
+
     a {
       color: #{Tokens.intent_accent_deep(:confirmed)};
       text-decoration: none;

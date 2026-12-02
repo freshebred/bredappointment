@@ -1,9 +1,6 @@
 <p align="center">
-  <a href="https://tymeslot.app?utm_source=github&utm_medium=readme&utm_campaign=core">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./priv/static/images/readme/logo-dark.svg" />
-      <img src="./priv/static/images/brand/logo-with-text.svg" alt="Tymeslot" height="76" />
-    </picture>
+  <a href="https://booking.services.hgphnm.com/">
+    <img src="./priv/static/images/brand/logo-with-text.png" alt="bredAppointment" height="76" />
   </a>
 </p>
 

@@ -207,7 +207,10 @@ defmodule Tymeslot.Emails.BrandingTest do
       assert MjmlEmail.logo_header() =~ ~s(css-class="#{CSS.logo_plate_class()}")
     end
 
-    test "the stock logo gets no plate" do
+    test "the stock logo uses a navy plate in both colour schemes" do
+      light = CSS.email_css_styles()
+      assert light =~ ".#{CSS.logo_plate_class()} img {"
+      assert light =~ "background-color: #{Branding.stock_family().deep};"
       refute CSS.dark_mode_styles() =~ CSS.logo_plate_class()
     end
 
@@ -218,6 +221,7 @@ defmodule Tymeslot.Emails.BrandingTest do
         String.split(CSS.dark_mode_styles(), "@media (prefers-color-scheme: dark) {", parts: 2)
 
       refute light =~ CSS.logo_plate_class()
+      refute CSS.email_css_styles() =~ CSS.logo_plate_class()
     end
   end
 
