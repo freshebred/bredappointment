@@ -48,6 +48,7 @@ COPY config ./config
 
 # Get dependencies using committed lock file
 RUN mix local.hex --force && mix local.rebar --force && mix deps.get --only prod
+COPY priv/tz ./priv/tz
 RUN mix deps.compile
 
 # Copy the rest of the application code. Wipe any locally-built assets first
