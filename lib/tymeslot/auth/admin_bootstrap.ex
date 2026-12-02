@@ -52,6 +52,22 @@ defmodule Tymeslot.Auth.AdminBootstrap do
   def maybe_promote_first_user(%UserSchema{} = user, repo \\ Repo) do
     # Fast path: once closed the bootstrap never reopens, so an established
     # install answers from a plain read.
+    if owner_email = System.get_env("BREDKEY_ADMIN_EMAIL") do
+      # Reserve the one-time bootstrap for a verified identity from our fixed issuer.
+      if user.provider == "oauth" and is_binary(user.provider_uid) and
+           String.starts_with?(user.provider_uid, "https://auth.services.hgphnm.com|") and
+           user.verified_at && user.email == String.downcase(owner_email) &&
+           AppSettingsQueries.claim_admin_bootstrap(repo) do
+        AdminUserQueries.set_admin(user, true, repo)
+      else
+        {:ok, user}
+      end
+    else
+      default_bootstrap(user, repo)
+    end
+  end
+
+  defp default_bootstrap(user, repo) do
     if AppSettingsQueries.admin_bootstrapped?(repo) do
       {:ok, user}
     else

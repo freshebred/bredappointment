@@ -136,3 +136,9 @@ coveralls.json
 
 # Dev support (not needed in production)
 dev_support/
+
+.agents/
+.taste-skill/
+integrations/bredkey/node_modules/
+
+.local-config/

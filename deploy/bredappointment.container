@@ -1,0 +1,21 @@
+[Unit]
+Description=bredAppointment booking platform
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/bredappointment:production
+Pull=never
+ContainerName=bredappointment
+PublishPort=127.0.0.1:48670:4000
+EnvironmentFile=/home/ubuntu/bredappointment/.env
+Volume=bredappointment_data:/app/data
+Volume=bredappointment_pg:/var/lib/postgresql/data
+NoNewPrivileges=true
+
+[Service]
+Restart=always
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target
