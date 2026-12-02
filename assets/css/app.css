@@ -111,43 +111,43 @@
 
 @theme {
   /* --- Brand + extended palette (formerly theme.extend.colors) --- */
-  --color-brand: #fd4f00;
+  --color-brand: #102743;
 
-  --color-turquoise-50: #f0fdfa;
-  --color-turquoise-100: #ccfbf1;
-  --color-turquoise-200: #99f6e4;
-  --color-turquoise-300: #5eead4;
-  --color-turquoise-400: #2dd4bf;
-  --color-turquoise-500: #14b8a6;
-  --color-turquoise-600: #0d9488;
-  --color-turquoise-700: #0f766e;
-  --color-turquoise-800: #115e59;
-  --color-turquoise-900: #134e4a;
-  --color-turquoise-950: #042f2e;
+  --color-turquoise-50: #f0f4f8;
+  --color-turquoise-100: #dce7f1;
+  --color-turquoise-200: #bdcfe1;
+  --color-turquoise-300: #93aec7;
+  --color-turquoise-400: #6688a8;
+  --color-turquoise-500: #466c91;
+  --color-turquoise-600: #284e72;
+  --color-turquoise-700: #183956;
+  --color-turquoise-800: #102743;
+  --color-turquoise-900: #0b2037;
+  --color-turquoise-950: #07182a;
 
-  --color-cyan-50: #ecfeff;
-  --color-cyan-100: #cffafe;
-  --color-cyan-200: #a5f3fc;
-  --color-cyan-300: #67e8f9;
-  --color-cyan-400: #22d3ee;
-  --color-cyan-500: #06b6d4;
-  --color-cyan-600: #0891b2;
-  --color-cyan-700: #0e7490;
-  --color-cyan-800: #155e75;
-  --color-cyan-900: #164e63;
-  --color-cyan-950: #083344;
+  --color-cyan-50: #f0f4f8;
+  --color-cyan-100: #dce7f1;
+  --color-cyan-200: #bdcfe1;
+  --color-cyan-300: #93aec7;
+  --color-cyan-400: #6688a8;
+  --color-cyan-500: #466c91;
+  --color-cyan-600: #284e72;
+  --color-cyan-700: #183956;
+  --color-cyan-800: #102743;
+  --color-cyan-900: #0b2037;
+  --color-cyan-950: #07182a;
 
-  --color-tymeslot-50: #fafafa;
-  --color-tymeslot-100: #f4f4f5;
-  --color-tymeslot-200: #e4e4e7;
-  --color-tymeslot-300: #d4d4d8;
-  --color-tymeslot-400: #a1a1aa;
-  --color-tymeslot-500: #71717a;
-  --color-tymeslot-600: #52525b;
-  --color-tymeslot-700: #3f3f46;
-  --color-tymeslot-800: #27272a;
-  --color-tymeslot-900: #18181b;
-  --color-tymeslot-950: #09090b;
+  --color-tymeslot-50: #fffdf8;
+  --color-tymeslot-100: #f5f2ea;
+  --color-tymeslot-200: #e4dfd2;
+  --color-tymeslot-300: #c7c4bc;
+  --color-tymeslot-400: #8794a0;
+  --color-tymeslot-500: #55677a;
+  --color-tymeslot-600: #44566b;
+  --color-tymeslot-700: #304961;
+  --color-tymeslot-800: #1c3651;
+  --color-tymeslot-900: #102743;
+  --color-tymeslot-950: #0b1c30;
 
   /* Glass background colours reference the design tokens (distinct names, so no
      self-reference). Enables bg-glass-light, bg-glass-card, etc. */

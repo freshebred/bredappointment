@@ -26,7 +26,7 @@ defmodule Tymeslot.Integrations.Calendar.Google.OAuthHelper do
   @doc """
   Generates the OAuth authorization URL for Google Calendar.
 
-  The URL requests the full calendar scope, which Google Meet creation needs.
+  The URL requests event access and read-only calendar selection.
   """
   @impl Tymeslot.Integrations.Calendar.Auth.OAuthHelperBehaviour
   @spec authorization_url(pos_integer(), String.t()) :: String.t()
@@ -100,7 +100,9 @@ defmodule Tymeslot.Integrations.Calendar.Google.OAuthHelper do
   # with HTTP 403 (ACCESS_TOKEN_SCOPE_INSUFFICIENT) — so we reject the callback
   # before any database write happens.
   defp ensure_calendar_write_scope(%{scope: scope}, user_id) do
-    if GoogleProvider.has_calendar_write_scope?(scope) do
+    granted = String.split(scope || "")
+    can_list = Enum.any?(granted, &(&1 in ["https://www.googleapis.com/auth/calendar", "https://www.googleapis.com/auth/calendar.calendarlist.readonly"]))
+    if can_list and GoogleProvider.has_calendar_write_scope?(scope) do
       :ok
     else
       Logger.info("Google Calendar OAuth callback rejected: calendar write scope not granted",

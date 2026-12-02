@@ -139,6 +139,7 @@ defmodule Tymeslot.AppSettings.LockoutPolicy do
   # admin could otherwise enable a credential-less provider, disable password
   # auth, and brick the install. Mirrors the `MeetingPayments.platform_configured?()`
   # pattern used for the meeting-payments lock.
+  defp sso_path_usable?(:oauth_auth_enabled, enabled?), do: env_present?("BREDKEY_CLIENT_ID") or (enabled? == true and sso_credentials_present?(:oauth_auth_enabled))
   defp sso_path_usable?(_key, enabled?) when enabled? != true, do: false
   defp sso_path_usable?(key, _enabled?), do: sso_credentials_present?(key)
 

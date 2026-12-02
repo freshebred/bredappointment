@@ -31,17 +31,17 @@ defmodule Tymeslot.ThemeCustomizations.Presets.ColourSchemes do
 
   @color_schemes %{
     "default" => %{
-      name: "Default Turquoise",
+      name: "Navy and gold",
       mode: :dark,
       colors: %{
-        primary: "#06b6d4",
-        primary_hover: "#0891b2",
-        secondary: "#14b8a6",
-        accent: "#10b981",
-        background: "#0f172a",
-        surface: "rgba(30, 41, 59, 0.5)",
-        text: "#e2e8f0",
-        text_secondary: "#94a3b8"
+        primary: "#ffe5a0",
+        primary_hover: "#fff0bd",
+        secondary: "#e3a34e",
+        accent: "#ffd47f",
+        background: "#102743",
+        surface: "#193653",
+        text: "#fffdf8",
+        text_secondary: "#d5dfeb"
       }
     },
     "turquoise" => %{

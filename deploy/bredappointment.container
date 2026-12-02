@@ -7,6 +7,7 @@ Wants=network-online.target
 Image=localhost/bredappointment:production
 Pull=never
 ContainerName=bredappointment
+Network=slirp4netns
 PublishPort=127.0.0.1:48670:4000
 EnvironmentFile=/home/ubuntu/bredappointment/.env
 Volume=bredappointment_data:/app/data

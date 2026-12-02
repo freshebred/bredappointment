@@ -9,8 +9,8 @@ defmodule Tymeslot.ThemeCustomizations.Presets.Gradients do
 
   @gradients %{
     "gradient_1" => %{
-      name: "Aurora",
-      value: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+      name: "Midnight blue",
+      value: "linear-gradient(125deg, #102743 0%, #23486e 100%)"
     },
     "gradient_2" => %{
       name: "Ocean",

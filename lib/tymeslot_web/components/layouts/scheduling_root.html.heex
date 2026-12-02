@@ -11,13 +11,13 @@
     <meta name="robots" content="noindex" />
     <meta name="csrf-token" content={get_csrf_token()} />
     <meta name="csp-nonce" content={assigns[:csp_nonce]} />
-    <.live_title suffix=" · Tymeslot">
+    <.live_title suffix=" · bredAppointment">
       {assigns[:page_title] || dgettext("booking", "Schedule a meeting")}
     </.live_title>
 
     <%!-- Social share (Open Graph / Twitter) preview for booking links --%>
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Tymeslot" />
+    <meta property="og:site_name" content="bredAppointment" />
     <meta
       property="og:title"
       content={assigns[:page_title] || dgettext("booking", "Schedule a meeting")}
@@ -35,6 +35,7 @@
 
     <link rel="icon" type="image/svg+xml" href={~p"/images/brand/favicon.svg"} />
 
+    <link phx-track-static rel="stylesheet" href={~p"/css/bredappointment.css"} />
     <%!-- Theme-specific CSS --%>
     {render_theme_css(assigns[:theme_id])}
     {render_font_preloads(assigns)}
@@ -72,5 +73,8 @@
     <main>
       {@inner_content}
     </main>
+    <footer :if={!assigns[:embed_token]} class="booking-source">
+      <a href="/">bredAppointment</a> · <a href="https://github.com/freshebred/bredappointment">Source code</a>
+    </footer>
   </body>
 </html>

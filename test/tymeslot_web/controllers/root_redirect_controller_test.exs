@@ -35,18 +35,18 @@ defmodule TymeslotWeb.RootRedirectControllerTest do
       assert redirected_to(conn) == "/dashboard"
     end
 
-    test "redirects to login if unauthenticated and standalone (docker)", %{conn: conn} do
+    test "shows the booking homepage if unauthenticated and standalone (docker)", %{conn: conn} do
       System.put_env("DEPLOYMENT_TYPE", "docker")
       conn = get(conn, ~p"/")
 
-      assert redirected_to(conn) == "/auth/login"
+      assert html_response(conn, 200) =~ "Create a booking page"
     end
 
-    test "redirects to login if unauthenticated and standalone (cloudron)", %{conn: conn} do
+    test "shows the booking homepage if unauthenticated and standalone (cloudron)", %{conn: conn} do
       System.put_env("DEPLOYMENT_TYPE", "cloudron")
       conn = get(conn, ~p"/")
 
-      assert redirected_to(conn) == "/auth/login"
+      assert html_response(conn, 200) =~ "Create a booking page"
     end
   end
 end

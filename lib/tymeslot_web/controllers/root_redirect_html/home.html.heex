@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#fffdf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#102743" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Make a free booking page, connect Google Calendar, and share your availability. Guests book without an account." />
+    <title>bredAppointment · Free booking pages</title>
+    <link rel="canonical" href="https://booking.services.hgphnm.com/" />
+    <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/bredappointment.css" />
+  </head>
+  <body class="bread-page">
+    <a href="#main" class="bread-skip">Skip to content</a>
+    <header class="bread-nav">
+      <div class="bread-wrap">
+        <a href="/" class="bread-brand" aria-label="bredAppointment home">
+          <img src="/images/brand/logo.svg" width="36" height="36" alt="" />
+          <span>bredAppointment</span>
+        </a>
+        <a class="bread-outline" href="/auth/login">Sign in</a>
+      </div>
+    </header>
+    <main id="main" class="bread-hero bread-wrap" data-enter>
+      <div class="bread-intro">
+        <h1>Your free<br />booking page.</h1>
+        <p>Connect Google Calendar, set your hours, and share one link. Your guests pick a time that works.</p>
+        <a class="bread-primary" href="/auth/login">Create a booking page</a>
+      </div>
+      <div class="bread-example" data-visual>
+        <div class="bread-schedule">
+          <div class="bread-schedule-bar"><span class="bread-dot"></span>Booking page preview</div>
+          <div class="bread-schedule-body">
+            <div class="bread-meeting">
+              <img src="/images/brand/logo.svg" width="36" height="36" alt="" />
+              <h2>Quick catch-up</h2>
+              <span>30 minutes</span>
+            </div>
+            <fieldset class="bread-days">
+              <legend>Pick a day</legend>
+              <div class="bread-tabs">
+                <label><input type="radio" name="day" value="mon" checked />Monday</label>
+                <label><input type="radio" name="day" value="tue" />Tuesday</label>
+                <label><input type="radio" name="day" value="wed" />Wednesday</label>
+              </div>
+              <div class="bread-times" aria-live="polite">
+                <p data-day="mon">9:00 am <span>11:30 am</span></p>
+                <p data-day="tue">10:30 am <span>2:00 pm</span></p>
+                <p data-day="wed">8:30 am <span>1:00 pm</span></p>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="bread-footer"><div class="bread-wrap">
+      <span>Based on <a href="https://github.com/Tymeslot/tymeslot">Tymeslot</a></span>
+      <a href="/privacy">Privacy</a>
+      <a href="https://github.com/freshebred/bredappointment">Source code</a>
+    </div></footer>
+  </body>
+</html>

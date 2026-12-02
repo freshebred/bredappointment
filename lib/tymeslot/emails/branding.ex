@@ -57,7 +57,7 @@ defmodule Tymeslot.Emails.Branding do
   # self-hosted instance's custom brand band is never held to a stricter bar
   # than Tymeslot's own default one. `deep` is "#0d786c", at 5.03:1 against
   # band text; it colours the default stage band and button.
-  @stock_family %{accent: "#14b8a6", deep: "#0d786c", ink: "#0f5954", tint: "#e1f7f3"}
+  @stock_family %{accent: "#23486e", deep: "#102743", ink: "#102743", tint: "#fff0bd"}
 
   @doc """
   The brand name substituted into email copy: the logo's alt text, the inbox

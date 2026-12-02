@@ -232,6 +232,7 @@ defmodule TymeslotWeb.Router do
     post "/auth/restore", AccountRestoreController, :restore
 
     # OAuth routes (must remain as controllers for external redirects)
+    get "/privacy", RootRedirectController, :privacy
     get "/auth/bredkey", BredkeyController, :start
     get "/auth/bredkey/callback", BredkeyController, :callback
     get "/auth/:provider", OAuthController, :request

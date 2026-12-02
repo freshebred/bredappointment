@@ -11,13 +11,13 @@ defmodule TymeslotWeb.BredkeyController do
   @cookie "__Host-bredkey_tx"
   @cookie_options [secure: true, http_only: true, same_site: "Lax", path: "/"]
 
-  def start(conn, _params) do
+  def start(conn, params) do
     with :ok <- Auth.check_social_rate_limit(:initiation, ClientIP.request_opts(conn)),
          {:ok, %{"url" => url, "transaction" => transaction}} <- sdk(%{action: :start}) do
       key = Base.url_encode64(:crypto.strong_rand_bytes(32), padding: false)
       now = DateTime.utc_now(:second)
       Repo.delete_all(from t in "bredkey_transactions", where: t.expires_at <= type(^now, :utc_datetime))
-      Repo.insert_all("bredkey_transactions", [%{id: key, transaction: transaction, expires_at: DateTime.add(now, 600)}], log: false)
+      Repo.insert_all("bredkey_transactions", [%{id: key, transaction: Map.put(transaction, "popup", params["popup"] == "1"), expires_at: DateTime.add(now, 600)}], log: false)
       conn |> put_resp_cookie(@cookie, key, [max_age: 600] ++ @cookie_options) |> redirect(external: url)
     else
       _ -> failed(conn)
@@ -39,7 +39,11 @@ defmodule TymeslotWeb.BredkeyController do
          {:ok, user} <- account(identity, claims),
          {:ok, conn, _token} <- UserAuth.create_session(conn, user) do
       {path, conn} = ReturnTo.pop(conn)
-      redirect(conn, to: path || "/dashboard")
+      if transaction["popup"] do
+        html(conn, ~s(<!doctype html><html lang="en"><meta charset="utf-8"><title>Signed in · bredAppointment</title><p>Signed in with bredKey.</p><a href="/dashboard">Continue to dashboard</a><script src="/bredkey-complete.js" defer></script></html>))
+      else
+        redirect(conn, to: path || "/dashboard")
+      end
     else
       _ -> failed(conn)
     end

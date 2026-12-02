@@ -15,7 +15,7 @@ defmodule Tymeslot.Integrations.Shared.GoogleConfig do
   @scopes %{
     openid: "openid",
     email: "email",
-    calendar: "https://www.googleapis.com/auth/calendar",
+    calendar: "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly",
     meet: "https://www.googleapis.com/auth/meetings.space.created"
   }
 

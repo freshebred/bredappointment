@@ -1,7 +1,6 @@
 defmodule TymeslotWeb.Components.CoreComponents.Brand do
   @moduledoc "Brand-related components (logos, marks) extracted from CoreComponents."
   use Phoenix.Component
-  use Gettext, backend: TymeslotWeb.Gettext
 
   @doc """
   Renders the Tymeslot logo.
@@ -22,7 +21,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Brand do
       <%= if @mode == :full do %>
         <img
           src="/images/brand/logo-with-text.svg"
-          alt="Tymeslot"
+          alt="bredAppointment"
           width="620"
           height="200"
           class={[@img_class, "w-auto"]}
@@ -30,7 +29,7 @@ defmodule TymeslotWeb.Components.CoreComponents.Brand do
       <% else %>
         <img
           src="/images/brand/logo.svg"
-          alt={dgettext("common", "Tymeslot logo")}
+          alt="bredAppointment"
           width="200"
           height="200"
           class={[@img_class, "w-auto"]}

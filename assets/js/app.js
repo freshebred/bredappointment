@@ -1,3 +1,4 @@
+import "./bredkey_popup.js";
 /**
  * Main App Entry Point
  *
