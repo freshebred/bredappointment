@@ -13,6 +13,7 @@ EnvironmentFile=/home/ubuntu/bredappointment/.env
 Volume=bredappointment_data:/app/data
 Volume=bredappointment_pg:/var/lib/postgresql/data
 NoNewPrivileges=true
+PodmanArgs=--runtime /usr/sbin/runc
 
 [Service]
 Restart=always
